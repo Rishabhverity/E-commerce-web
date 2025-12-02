@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product List - E-Commerce</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <a href="index.html" class="logo-link">
+                    <span class="logo-icon">🛍️</span>
+                    <span class="logo-text">E-Shop</span>
+                </a>
+            </div>
+            <div class="navbar-toggle" id="navbarToggle">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </div>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="navbar-item">
+                    <a href="index.html" class="navbar-link">Products</a>
+                </li>
+                <li class="navbar-item">
+                    <a href="cart.html" class="navbar-link cart-link-nav">
+                        🛒 Cart
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="admin-add-product.html" class="navbar-link admin-link-nav">👤 Admin</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Category Sidebar -->
+        <aside class="sidebar">
+            <h2>Categories</h2>
+            <ul class="category-list">
+                <li><a href="#" class="category-link active" data-category="all">All Products</a></li>
+                <li><a href="#" class="category-link" data-category="electronics">Electronics</a></li>
+                <li><a href="#" class="category-link" data-category="clothing">Clothing</a></li>
+                <li><a href="#" class="category-link" data-category="books">Books</a></li>
+                <li><a href="#" class="category-link" data-category="home">Home & Garden</a></li>
+            </ul>
+        </aside>
+
+        <!-- Product Section -->
+        <main class="main-content">
+            <h1>Our Products</h1>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search products by name, category, or price..."
+                    >
+                    <button class="search-btn" onclick="performSearch()">🔍 Search</button>
+                    <button class="clear-search-btn" id="clearSearchBtn" onclick="clearSearch()">Clear</button>
+                </div>
+                <div class="search-results-info" id="searchResultsInfo"></div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be inserted here by JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <script src="navbar.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

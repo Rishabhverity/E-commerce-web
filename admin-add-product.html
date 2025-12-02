@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <a href="index.html" class="logo-link">
+                    <span class="logo-icon">🛍️</span>
+                    <span class="logo-text">E-Shop</span>
+                </a>
+            </div>
+            <div class="navbar-toggle" id="navbarToggle">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </div>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="navbar-item">
+                    <a href="index.html" class="navbar-link">Products</a>
+                </li>
+                <li class="navbar-item">
+                    <a href="cart.html" class="navbar-link cart-link-nav">
+                        🛒 Cart
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="admin-add-product.html" class="navbar-link admin-link-nav">👤 Admin</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="admin-sidebar">
+            <h2>Admin Menu</h2>
+            <ul class="admin-menu">
+                <li><a href="admin-add-product.html" class="admin-link active">Add Product</a></li>
+                <li><a href="admin-manage-products.html" class="admin-link">Manage Products</a></li>
+                <li><a href="admin-orders.html" class="admin-link">Orders</a></li>
+            </ul>
+        </div>
+
+        <div class="admin-content">
+            <div class="form-container">
+                <h1>Add New Product</h1>
+
+                <form id="productForm" class="product-form">
+                    <!-- Product Name -->
+                    <div class="form-group">
+                        <label for="productName">Product Name *</label>
+                        <input type="text" id="productName" name="productName" required placeholder="Enter product name">
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select a category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="books">Books</option>
+                            <option value="home">Home & Garden</option>
+                        </select>
+                        <span class="error-message" id="categoryError"></span>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="form-group">
+                        <label for="price">Price (USD) *</label>
+                        <input type="number" id="price" name="price" required placeholder="0.00" step="0.01" min="0">
+                        <span class="error-message" id="priceError"></span>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="description">Description *</label>
+                        <textarea id="description" name="description" required placeholder="Enter product description" rows="4"></textarea>
+                        <span class="error-message" id="descriptionError"></span>
+                    </div>
+
+                    <!-- Product Image Upload -->
+                    <div class="form-group">
+                        <label for="productImage">Product Image *</label>
+                        <div class="file-upload-container">
+                            <input type="file" id="productImage" name="productImage" required accept="image/*" class="file-input">
+                            <label for="productImage" class="file-upload-label">
+                                <span class="upload-icon">📁</span>
+                                <span class="upload-text">Click to upload or drag and drop</span>
+                                <span class="upload-hint">PNG, JPG, GIF up to 5MB</span>
+                            </label>
+                        </div>
+                        <span class="error-message" id="imageError"></span>
+                        <div class="image-preview" id="imagePreview"></div>
+                    </div>
+
+                    <!-- Specifications -->
+                    <div class="form-group">
+                        <label for="specs">Specifications (comma-separated)</label>
+                        <textarea id="specs" name="specs" placeholder="e.g., Feature 1, Feature 2, Feature 3" rows="3"></textarea>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="form-buttons">
+                        <button type="submit" class="save-btn">Save Product</button>
+                        <button type="reset" class="reset-btn">Clear Form</button>
+                    </div>
+
+                    <div class="success-message" id="successMessage">✓ Product added successfully!</div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="navbar.js"></script>
+    <script src="admin-add-product.js"></script>
+</body>
+</html>

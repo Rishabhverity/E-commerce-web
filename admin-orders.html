@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-header">
+        <h1 class="admin-logo">Admin Dashboard</h1>
+        <a href="index.html" class="back-button">← Back to Store</a>
+    </div>
+
+    <div class="admin-container">
+        <div class="admin-sidebar">
+            <h2>Admin Menu</h2>
+            <ul class="admin-menu">
+                <li><a href="admin-add-product.html" class="admin-link">Add Product</a></li>
+                <li><a href="admin-manage-products.html" class="admin-link">Manage Products</a></li>
+                <li><a href="admin-orders.html" class="admin-link active">Orders</a></li>
+            </ul>
+        </div>
+
+        <div class="admin-content">
+            <div class="manage-container">
+                <h1>Orders</h1>
+
+                <div class="orders-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalOrders">0</div>
+                        <div class="stat-label">Total Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalRevenue">$0.00</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalItems">0</div>
+                        <div class="stat-label">Total Items Sold</div>
+                    </div>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search orders by ID or customer email...">
+                </div>
+
+                <div class="orders-table-container">
+                    <table class="orders-table" id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Customer Email</th>
+                                <th>Items</th>
+                                <th>Total Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Orders will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="no-orders" id="noOrders" style="display: none;">
+                    <p>No orders found</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-orders.js"></script>
+</body>
+</html>
